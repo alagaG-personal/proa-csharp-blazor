@@ -1,0 +1,87 @@
+﻿@page "/"
+@using PharmaSystem2.Data
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext Context
+
+<PageTitle>Dashboard PharmaSystem</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Visão Geral da Farmácia</MudText>
+
+<MudGrid Class="mb-5">
+    <MudItem xs="12" sm="6" md="4">
+        <MudPaper Class="d-flex flex-row pt-6 pb-4" Style="height:100px;">
+            <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Color="Color.Success" Class="mx-4" Style="width:54px; height:54px;"></MudIcon>
+            <div>
+                <MudText Typo="Typo.subtitle1" Class="mud-text-secondary mb-n1">Faturamento Total</MudText>
+                <MudText Typo="Typo.h5">@faturamentoTotal.ToString("C")</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="4">
+        <MudPaper Class="d-flex flex-row pt-6 pb-4" Style="height:100px;">
+            <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Primary" Class="mx-4" Style="width:54px; height:54px;"></MudIcon>
+            <div>
+                <MudText Typo="Typo.subtitle1" Class="mud-text-secondary mb-n1">Vendas Realizadas</MudText>
+                <MudText Typo="Typo.h5">@qtdVendas</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+<MudGrid>
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6">Vendas por Remédio</MudText>
+            <MudChart ChartType="ChartType.Pie" InputData="@dataGrafico" InputLabels="@labelsGrafico" Width="300px" Height="300px" />
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6">Últimas 5 Vendas</MudText>
+            <MudList T="string">
+                @foreach (var v in ultimasVendas)
+                {
+                    <MudListItem Icon="@Icons.Material.Filled.Receipt">
+                        @v.NomeMedicamento - @v.ValorTotal.ToString("C") <br />
+                        <MudText Typo="Typo.caption">@v.DataVenda.ToShortTimeString()</MudText>
+                    </MudListItem>
+                }
+            </MudList>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    decimal faturamentoTotal = 0;
+    int qtdVendas = 0;
+
+    // Variáveis para o gráfico
+    double[] dataGrafico = { };
+    string[] labelsGrafico = { };
+
+    List<Entities.Venda> ultimasVendas = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var vendas = await Context.Vendas.ToListAsync();
+
+        if (vendas.Any())
+        {
+            faturamentoTotal = vendas.Sum(v => v.ValorTotal);
+            qtdVendas = vendas.Count;
+            ultimasVendas = vendas.OrderByDescending(x => x.DataVenda).Take(5).ToList();
+
+            // Lógica para agrupar dados para o gráfico (Top 5 vendidos)
+            var agrupado = vendas
+                .GroupBy(v => v.NomeMedicamento)
+                .Select(g => new { Nome = g.Key, Qtd = g.Count() })
+                .OrderByDescending(x => x.Qtd)
+                .Take(5)
+                .ToList();
+
+            dataGrafico = agrupado.Select(x => (double)x.Qtd).ToArray();
+            labelsGrafico = agrupado.Select(x => x.Nome).ToArray();
+        }
+    }
+}

@@ -1,0 +1,120 @@
+﻿@using PharmaSystem2.Entities
+@using PharmaSystem2.Repositories
+@inject IMedicamentoRepository Repository
+@inject ISnackbar Snackbar
+@rendermode InteractiveServer
+
+<MudDialog>
+    <DialogContent>
+        <EditForm Model="@Model" OnValidSubmit="Submit">
+            <DataAnnotationsValidator />
+
+            <MudGrid>
+                <MudItem xs="12">
+                    <MudTextField Label="Nome do Medicamento"
+                                  @bind-Value="Model.Nome"
+                                  For="@(() => Model.Nome)"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense" />
+                </MudItem>
+
+                <MudItem xs="12" sm="6">
+                    <MudTextField Label="Laboratório"
+                                  @bind-Value="Model.Laboratorio"
+                                  For="@(() => Model.Laboratorio)"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense" />
+                </MudItem>
+
+                <MudItem xs="12" sm="3">
+                    <MudNumericField Label="Preço"
+                                     @bind-Value="Model.Preco"
+                                     For="@(() => Model.Preco)"
+                                     Variant="Variant.Outlined"
+                                     Adornment="Adornment.Start"
+                                     AdornmentText="R$"
+                                     Margin="Margin.Dense" />
+                </MudItem>
+
+                <MudItem xs="12" sm="3">
+                    <MudNumericField Label="Estoque"
+                                     @bind-Value="Model.Estoque"
+                                     For="@(() => Model.Estoque)"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense" />
+                </MudItem>
+            </MudGrid>
+
+        </EditForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancelar</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Salvar</MudButton>
+    </DialogActions>
+</MudDialog>
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public int? MedicamentoId { get; set; }
+
+    private Medicamento Model { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (MedicamentoId.HasValue)
+        {
+            var existente = await Repository.ObterPorIdAsync(MedicamentoId.Value);
+            if (existente != null)
+            {
+                // Copiando os valores para não travar o Entity Framework com a mesma instância
+                Model = new Medicamento
+                {
+                    Id = existente.Id,
+                    Nome = existente.Nome,
+                    Laboratorio = existente.Laboratorio,
+                    Preco = existente.Preco,
+                    Estoque = existente.Estoque
+                };
+            }
+        }
+    }
+
+    private async Task Submit()
+    {
+        // Esta validação manual garante que o formulário está OK antes de salvar
+        // caso o botão não seja do tipo "Submit"
+        // (Em cenários mais complexos, usaríamos EditContext, mas aqui isso basta)
+        if (string.IsNullOrEmpty(Model.Nome) || Model.Preco <= 0)
+        {
+            Snackbar.Add("Verifique os dados do formulário.", Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            if (MedicamentoId.HasValue)
+            {
+                // Garante que o ID do modelo é o mesmo do parâmetro
+                Model.Id = MedicamentoId.Value;
+                await Repository.AtualizarAsync(Model);
+                Snackbar.Add("Medicamento atualizado!", Severity.Success);
+            }
+            else
+            {
+                await Repository.AdicionarAsync(Model);
+                Snackbar.Add("Medicamento cadastrado!", Severity.Success);
+            }
+
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Erro ao salvar: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

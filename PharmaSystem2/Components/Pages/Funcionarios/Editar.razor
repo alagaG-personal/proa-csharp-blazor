@@ -1,0 +1,101 @@
+﻿@page "/funcionarios/novo"
+@page "/funcionarios/editar/{id:int}"
+@using Microsoft.AspNetCore.Authorization
+@using PharmaSystem2.Data
+@using PharmaSystem2.Entities
+@using MudBlazor
+@inject ApplicationDbContext Context
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+<MudText Typo="Typo.h4" Class="mb-4">@(Id == null ? "Cadastrar" : "Editar") Colaborador</MudText>
+
+<EditForm Model="Model" OnValidSubmit="Salvar">
+    <DataAnnotationsValidator />
+
+    <MudCard>
+        <MudCardContent>
+            <MudGrid>
+                <MudItem xs="12" md="6">
+                    <MudTextField Label="Nome Completo"
+                                  @bind-Value="Model.Nome"
+                                  For="@(() => Model.Nome)"
+                                  Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12" md="6">
+                    <MudTextField Label="CPF"
+                                  @bind-Value="Model.CPF"
+                                  For="@(() => Model.CPF)"
+                                  Variant="Variant.Outlined"
+                                  Mask="@(new PatternMask("000.000.000-00"))"
+                                  Placeholder="000.000.000-00" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudSelect T="string" Label="Cargo" @bind-Value="Model.Cargo" Variant="Variant.Outlined" AnchorOrigin="Origin.BottomCenter">
+                        <MudSelectItem Value="@("Atendente")" />
+                        <MudSelectItem Value="@("Farmacêutico")" />
+                        <MudSelectItem Value="@("Gerente")" />
+                        <MudSelectItem Value="@("Estagiário")" />
+                    </MudSelect>
+                </MudItem>
+            </MudGrid>
+        </MudCardContent>
+
+        <MudCardActions>
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Success" StartIcon="@Icons.Material.Filled.Save" Class="ml-auto">
+                Salvar Dados
+            </MudButton>
+            <MudButton Variant="Variant.Text" Color="Color.Secondary" Href="/funcionarios" Class="ml-2">
+                Cancelar
+            </MudButton>
+        </MudCardActions>
+    </MudCard>
+</EditForm>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    public Funcionario Model { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id.HasValue)
+        {
+            var encontrado = await Context.Funcionarios.FindAsync(Id);
+            if (encontrado != null)
+            {
+                Model = encontrado;
+            }
+        }
+    }
+
+    async Task Salvar()
+    {
+        try
+        {
+            if (Model.Id == 0)
+            {
+                // Novo Cadastro
+                Context.Funcionarios.Add(Model);
+                Snackbar.Add("Funcionário cadastrado com sucesso!", Severity.Success);
+            }
+            else
+            {
+                // Edição
+                Context.Funcionarios.Update(Model);
+                Snackbar.Add("Dados atualizados!", Severity.Success);
+            }
+
+            await Context.SaveChangesAsync();
+            Nav.NavigateTo("/funcionarios");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Erro ao salvar: {ex.Message}", Severity.Error);
+        }
+    }
+}

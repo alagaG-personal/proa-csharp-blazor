@@ -1,0 +1,125 @@
+﻿@page "/medicamentos"
+@using PharmaSystem2.Entities
+@using PharmaSystem2.Repositories
+@using Microsoft.AspNetCore.Authorization
+@inject IMedicamentoRepository Repository
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+<MudText Typo="Typo.h4" GutterBottom="true">Estoque de Medicamentos</MudText>
+
+<MudButton Variant="Variant.Filled"
+           Color="Color.Primary"
+           StartIcon="@Icons.Material.Filled.Add"
+           OnClick="@(() => AbrirDialogo(null))"
+           Class="mb-4">
+    Novo Medicamento
+</MudButton>
+
+@if (loading)
+{
+    <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-7" />
+}
+else
+{
+    <MudTable Items="@listaMedicamentos" Hover="true" Breakpoint="Breakpoint.Sm" Filter="new Func<Medicamento, bool>(Filtrar)">
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Lista Geral</MudText>
+            <MudSpacer />
+            <MudTextField @bind-Value="searchString" Placeholder="Buscar..." Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+        </ToolBarContent>
+        <HeaderContent>
+            <MudTh>Nome</MudTh>
+            <MudTh>Laboratório</MudTh>
+            <MudTh>Preço</MudTh>
+            <MudTh>Estoque</MudTh>
+            <MudTh Style="text-align:center">Ações</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Nome">@context.Nome</MudTd>
+            <MudTd DataLabel="Laboratório">@context.Laboratorio</MudTd>
+            <MudTd DataLabel="Preço">@context.Preco.ToString("C")</MudTd>
+            <MudTd DataLabel="Estoque">
+                <MudChip T="string" Color="@(context.Estoque < 5 ? Color.Error : Color.Success)" Size="Size.Small">
+                    @context.Estoque
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Ações" Style="text-align:center">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                               Color="Color.Warning"
+                               OnClick="@(() => AbrirDialogo(context.Id))" />
+
+                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                               Color="Color.Error"
+                               OnClick="@(() => ConfirmarExclusao(context))" />
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager />
+        </PagerContent>
+    </MudTable>
+}
+
+@code {
+    private List<Medicamento> listaMedicamentos = new();
+    private bool loading = true;
+    private string searchString = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarDados();
+    }
+
+    private async Task CarregarDados()
+    {
+        loading = true;
+        listaMedicamentos = await Repository.ObterTodosAsync();
+        loading = false;
+    }
+
+    private bool Filtrar(Medicamento item) =>
+        string.IsNullOrWhiteSpace(searchString) ||
+        item.Nome.Contains(searchString, StringComparison.OrdinalIgnoreCase) ||
+        item.Laboratorio.Contains(searchString, StringComparison.OrdinalIgnoreCase);
+
+    // LÓGICA DO DIALOG (Onde a mágica acontece)
+    private async Task AbrirDialogo(int? id)
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var parameters = new DialogParameters<MedicamentoDialog>();
+        if (id.HasValue)
+        {
+            parameters.Add(x => x.MedicamentoId, id.Value);
+        }
+
+        var title = id.HasValue ? "Editar Medicamento" : "Novo Medicamento";
+
+        Console.WriteLine("dialog");
+        var dialog = await DialogService.ShowAsync<MedicamentoDialog>(title, parameters, options);
+        var result = await dialog.Result;
+
+        Console.WriteLine("SAÍDA");
+        if (!result.Canceled)
+        {
+            await CarregarDados();
+        }
+    }
+
+    private async Task ConfirmarExclusao(Medicamento item)
+    {
+        bool? result = await DialogService.ShowMessageBox(
+            "Atenção",
+            $"Deseja excluir {item.Nome}?",
+            yesText: "Excluir", cancelText: "Cancelar");
+
+        if (result == true)
+        {
+            await Repository.DeletarAsync(item.Id);
+            Snackbar.Add("Excluído com sucesso.", Severity.Success);
+            await CarregarDados();
+        }
+    }
+}

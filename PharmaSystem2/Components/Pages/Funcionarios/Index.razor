@@ -1,0 +1,90 @@
+﻿@page "/funcionarios"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
+@using PharmaSystem2.Data
+@using PharmaSystem2.Entities
+@inject ApplicationDbContext Context
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+@attribute [Authorize] // Protege a rota: só logado entra
+@rendermode InteractiveServer
+
+<MudText Typo="Typo.h4" GutterBottom="true">Equipe da Farmácia</MudText>
+
+<MudButton Variant="Variant.Filled" 
+           Color="Color.Primary" 
+           StartIcon="@Icons.Material.Filled.PersonAdd" 
+           Href="/funcionarios/novo" 
+           Class="mb-4">
+    Novo Funcionário
+</MudButton>
+
+<MudTable Items="@listaFuncionarios" Hover="true" Loading="@loading" Striped="true">
+    <HeaderContent>
+        <MudTh>Nome</MudTh>
+        <MudTh>CPF</MudTh>
+        <MudTh>Cargo</MudTh>
+        <MudTh>Ações</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Nome">
+            <MudText Typo="Typo.body1" Style="font-weight:bold">@context.Nome</MudText>
+        </MudTd>
+        <MudTd DataLabel="CPF">@context.CPF</MudTd>
+        <MudTd DataLabel="Cargo">
+            @if(context.Cargo == "Farmacêutico")
+            {
+                <MudChip T="string" Color="Color.Info" Size="Size.Small" Icon="@Icons.Material.Filled.MedicalServices">@context.Cargo</MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Color="Color.Default" Size="Size.Small">@context.Cargo</MudChip>
+            }
+        </MudTd>
+        <MudTd DataLabel="Ações">
+            <MudIconButton Icon="@Icons.Material.Filled.Edit" 
+                           Color="Color.Warning" 
+                           Href="@($"/funcionarios/editar/{context.Id}")" 
+                           Title="Editar" />
+            
+            <MudIconButton Icon="@Icons.Material.Filled.Delete" 
+                           Color="Color.Error" 
+                           OnClick="@(() => Excluir(context))" 
+                           Title="Excluir" />
+        </MudTd>
+    </RowTemplate>
+</MudTable>
+
+
+@code {
+    List<Funcionario> listaFuncionarios = new();
+    bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarDados();
+    }
+
+    async Task CarregarDados()
+    {
+        loading = true;
+        // AsNoTracking é vital para evitar conflitos ao tentar excluir depois
+        listaFuncionarios = await Context.Funcionarios.AsNoTracking().ToListAsync();
+        loading = false;
+    }
+
+    async Task Excluir(Funcionario item)
+    {
+        var registro = await Context.Funcionarios.FindAsync(item.Id);
+        if (registro != null)
+        {
+            Context.Funcionarios.Remove(registro);
+            await Context.SaveChangesAsync();
+            
+            listaFuncionarios.Remove(item);
+            Snackbar.Add($"Funcionário {item.Nome} removido!", Severity.Success);
+            
+            await CarregarDados();
+        }
+    }
+}

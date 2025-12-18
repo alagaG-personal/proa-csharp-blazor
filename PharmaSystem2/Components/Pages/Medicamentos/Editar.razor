@@ -1,0 +1,61 @@
+﻿@page "/medicamentos/novo"
+@page "/medicamentos/editar/{id:int}"
+@using Microsoft.AspNetCore.Authorization
+@using PharmaSystem2.Data
+@using PharmaSystem2.Entities
+@inject ApplicationDbContext Context
+@inject NavigationManager Nav
+@attribute [Authorize]
+
+<h3>@(Id == null ? "Cadastrar" : "Editar") Medicamento</h3>
+
+<EditForm Model="Model" OnValidSubmit="Salvar" FormName="FormMedicamento">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>Nome:</label>
+        <InputText @bind-Value="Model.Nome" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Laboratório:</label>
+        <InputText @bind-Value="Model.Laboratorio" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Preço:</label>
+        <InputNumber @bind-Value="Model.Preco" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Estoque Inicial:</label>
+        <InputNumber @bind-Value="Model.Estoque" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="/medicamentos" class="btn btn-secondary">Cancelar</a>
+</EditForm>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    [SupplyParameterFromForm]
+    public Medicamento Model { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id.HasValue && Model.Id == 0) // Se veio ID e não é postback
+        {
+            var encontrado = await Context.Medicamentos.FindAsync(Id);
+            if (encontrado != null) Model = encontrado;
+        }
+    }
+
+    async Task Salvar()
+    {
+        if (Model.Id == 0)
+            Context.Medicamentos.Add(Model);
+        else
+            Context.Medicamentos.Update(Model);
+
+        await Context.SaveChangesAsync();
+        Nav.NavigateTo("/medicamentos");
+    }
+}

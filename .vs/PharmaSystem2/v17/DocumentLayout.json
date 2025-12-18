@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|c:\\users\\aluno\\source\\repos\\pharmasystem2\\pharmasystem2\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|solutionrelative:pharmasystem2\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|c:\\users\\aluno\\source\\repos\\pharmasystem2\\pharmasystem2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|solutionrelative:pharmasystem2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|c:\\users\\aluno\\source\\repos\\pharmasystem2\\pharmasystem2\\components\\pages\\medicamentos\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|solutionrelative:pharmasystem2\\components\\pages\\medicamentos\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|c:\\users\\aluno\\source\\repos\\pharmasystem2\\pharmasystem2\\components\\pages\\medicamentos\\medicamentodialog.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|solutionrelative:pharmasystem2\\components\\pages\\medicamentos\\medicamentodialog.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|c:\\users\\aluno\\source\\repos\\pharmasystem2\\pharmasystem2\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E7E7E73D-4537-41AB-B96A-42C5D66FE3A9}|PharmaSystem2\\PharmaSystem2.csproj|solutionrelative:pharmasystem2\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\App.razor",
+              "RelativeDocumentMoniker": "PharmaSystem2\\Components\\App.razor",
+              "ToolTip": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\App.razor",
+              "RelativeToolTip": "PharmaSystem2\\Components\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T14:15:50.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Program.cs",
+              "RelativeDocumentMoniker": "PharmaSystem2\\Program.cs",
+              "ToolTip": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Program.cs",
+              "RelativeToolTip": "PharmaSystem2\\Program.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAACwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T14:03:49.356Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MedicamentoDialog.razor",
+              "DocumentMoniker": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Pages\\Medicamentos\\MedicamentoDialog.razor",
+              "RelativeDocumentMoniker": "PharmaSystem2\\Components\\Pages\\Medicamentos\\MedicamentoDialog.razor",
+              "ToolTip": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Pages\\Medicamentos\\MedicamentoDialog.razor",
+              "RelativeToolTip": "PharmaSystem2\\Components\\Pages\\Medicamentos\\MedicamentoDialog.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T13:53:18.558Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Pages\\Medicamentos\\Index.razor",
+              "RelativeDocumentMoniker": "PharmaSystem2\\Components\\Pages\\Medicamentos\\Index.razor",
+              "ToolTip": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Pages\\Medicamentos\\Index.razor",
+              "RelativeToolTip": "PharmaSystem2\\Components\\Pages\\Medicamentos\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T13:53:08.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "PharmaSystem2\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\Aluno\\source\\repos\\PharmaSystem2\\PharmaSystem2\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "PharmaSystem2\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T13:52:48.204Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
